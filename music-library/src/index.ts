@@ -1,12 +1,17 @@
-type TrackId = number;
-type ArtistName = string;
-
-type Track = {
-  id: TrackId;
+interface Media {
+  id: number;
   title: string;
-  artist: ArtistName;
+}
+
+interface Track extends Media {
+  artist: string;
   liked: boolean;
-};
+}
+
+interface FeaturedTrack extends Track {
+  curatedBy: string;
+  readonly addedDate: string;
+}
 
 function describeTrack(track: Track): string {
   return `${track.title} by ${track.artist}`;
@@ -28,3 +33,16 @@ function formatId(id: number): string {
 
 const ids = tracks.map((t) => formatId(t.id));
 console.log(ids, label, trackCount);
+
+
+const pick: FeaturedTrack = {
+  id: 3,
+  title: "Golden",
+  artist: "Jill Scott",
+  liked: true,
+  curatedBy: "editorial",
+  addedDate: "2024-01-15",
+};
+
+console.log(`${pick.title} — featured since ${pick.addedDate}`);
+
